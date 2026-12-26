@@ -1,10 +1,10 @@
--- Check 1: row count (should match the Python output)
+-- row count (should match the Python output)
 SELECT COUNT(*) AS total_rows FROM raw_sales;
 
--- Check 2: look at a few rows
+-- look at a few rows
 SELECT TOP 10 * FROM raw_sales;
 
--- Check 3: data quality problems found in the raw data
+-- data quality problems found in the raw data
 SELECT 'Total rows' AS issue, COUNT(*) AS records FROM raw_sales
 UNION ALL SELECT 'Cancelled invoices (start with C)', COUNT(*) FROM raw_sales WHERE invoice LIKE 'C%'
 UNION ALL SELECT 'Quantity <= 0',               COUNT(*) FROM raw_sales WHERE quantity <= 0
